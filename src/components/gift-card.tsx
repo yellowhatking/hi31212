@@ -4,6 +4,7 @@ import { Badge } from './ui/badge';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { Button } from './ui/button';
 import { useState, useEffect } from 'react';
+import CodeDisplay from './code-display';
 
 interface GiftCardProps {
   name: string;
@@ -15,32 +16,18 @@ interface GiftCardProps {
 
 const GiftCard = ({ name, value, image, hint, isUpcoming = false }: GiftCardProps) => {
   const [isCodeGenerated, setIsCodeGenerated] = useState(false);
-  const [generatedCode, setGeneratedCode] = useState('');
-  const [revealedCode, setRevealedCode] = useState('');
+  const finalCode = 'RZEW-NSNT-NZIJ-****';
 
   const handleGenerateCode = () => {
-    const randomPart = Math.floor(1000 + Math.random() * 9000);
-    const code = `RZEW-NSNT-NZIJ-${randomPart}`;
-    setGeneratedCode(code);
+    // A random code is not needed on the frontend as per the requirements.
+    // The visual effect is handled by the CodeDisplay component.
     setIsCodeGenerated(true);
-    setRevealedCode(`RZEW-NSNT-NZIJ-****`);
   };
   
-  useEffect(() => {
-    if (isCodeGenerated) {
-      const timer = setTimeout(() => {
-        setRevealedCode(generatedCode);
-      }, 500); // Delay before revealing the full code
-      return () => clearTimeout(timer);
-    }
-  }, [isCodeGenerated, generatedCode]);
-
   const handleModalOpenChange = (open: boolean) => {
     if (!open) {
       // Reset state when modal is closed
       setIsCodeGenerated(false);
-      setGeneratedCode('');
-      setRevealedCode('');
     }
   };
 
@@ -87,7 +74,7 @@ const GiftCard = ({ name, value, image, hint, isUpcoming = false }: GiftCardProp
           {cardContent}
         </div>
       </DialogTrigger>
-      <DialogContent className="sm:max-w-[425px] bg-card/70 border-accent/20">
+      <DialogContent className="sm:max-w-[425px] bg-card/70 border-accent/20 backdrop-blur-sm">
         <DialogHeader>
             <div className="w-full aspect-[16/9] rounded-md overflow-hidden mb-4 border border-white/10">
                 <Image
@@ -99,9 +86,9 @@ const GiftCard = ({ name, value, image, hint, isUpcoming = false }: GiftCardProp
                 data-ai-hint={hint}
                 />
             </div>
-          <DialogTitle className="font-headline text-3xl uppercase text-accent">{name} Giveaway</DialogTitle>
+          <DialogTitle className="font-headline text-3xl uppercase text-accent">Your Unique Entry Code</DialogTitle>
           <DialogDescription>
-            You're one step away from claiming your {value} {name} gift card.
+            Click the button to generate your unique entry code for the {value} {name} giveaway.
           </DialogDescription>
         </DialogHeader>
         <div className="py-8 flex items-center justify-center min-h-[120px]">
@@ -110,14 +97,7 @@ const GiftCard = ({ name, value, image, hint, isUpcoming = false }: GiftCardProp
               Generate Code
             </Button>
           ) : (
-            <div className="text-center">
-              <p className="text-muted-foreground mb-2">Your unique code:</p>
-              <p className="text-3xl font-bold text-accent tracking-widest transition-all duration-500" style={{ textShadow: '0 0 15px hsl(var(--accent))' }}>
-                {revealedCode.split('').map((char, index) => (
-                    <span key={index} className="inline-block transition-opacity duration-300" style={{ transitionDelay: `${index * 50}ms`, opacity: revealedCode === generatedCode ? 1 : (index < 15 ? 1 : 0)}}>{char}</span>
-                ))}
-              </p>
-            </div>
+            <CodeDisplay finalCode={finalCode} isAnimating={isCodeGenerated} />
           )}
         </div>
       </DialogContent>
