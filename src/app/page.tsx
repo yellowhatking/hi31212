@@ -3,7 +3,7 @@ import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import CountdownTimer from '@/components/countdown-timer';
 import GiftCard from '@/components/gift-card';
-import { Mail, Gift, Trophy, Star, Users, Calendar } from 'lucide-react';
+import { Mail, Gift, Trophy, Star } from 'lucide-react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 
 const giftCards = [
@@ -32,21 +32,13 @@ export default function Home() {
   giveawayEndDate.setDate(giveawayEndDate.getDate() + 7);
 
   return (
-    <main className="flex-1">
+    <main className="flex-1 bg-gradient-to-b from-[#0d122e] via-background to-background">
       {/* Hero Section */}
-      <section className="relative overflow-hidden py-20 md:py-32 text-center bg-background">
-        <div className="absolute inset-0 bg-grid-white/[0.05] [mask-image:linear-gradient(to_bottom,white_5%,transparent_90%)]"></div>
-        <div 
-          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[40rem] h-[40rem] bg-primary/20 blur-[150px] rounded-full animate-pulse"
-          style={{ animationDuration: '5s' }}
-        ></div>
-        <div 
-          className="absolute top-1/2 left-1/2 -translate-x-1/4 -translate-y-1/4 w-[30rem] h-[30rem] bg-accent/20 blur-[150px] rounded-full animate-pulse"
-          style={{ animationDuration: '6s', animationDelay: '2s' }}
-        ></div>
+      <section className="relative overflow-hidden py-20 md:py-32 text-center">
+         <div className="absolute inset-0 bg-gradient-to-br from-secondary/20 via-transparent to-accent/20 animate-pulse"></div>
 
         <div className="container relative z-10">
-          <h1 className="text-4xl md:text-6xl font-headline font-bold tracking-tight text-transparent bg-clip-text bg-gradient-to-br from-white to-gray-400 mb-6 drop-shadow-[0_0_10px_rgba(160,32,240,0.6)]">
+          <h1 className="text-4xl md:text-6xl font-headline font-bold uppercase tracking-tight text-transparent bg-clip-text bg-gradient-to-b from-white to-gray-300 mb-6 drop-shadow-[0_0_15px_rgba(89,220,254,0.5)]">
             Unlock Your Chance to Win Premium Rewards!
           </h1>
           <p className="max-w-3xl mx-auto text-lg md:text-xl text-muted-foreground mb-8">
@@ -59,21 +51,21 @@ export default function Home() {
             <Input
               type="email"
               placeholder="Enter your email address"
-              className="flex-1 text-base bg-white/5 border-primary/50 focus:ring-accent focus:border-accent"
+              className="flex-1 text-base bg-white/5 border-accent/30 focus:ring-accent focus:border-accent"
               aria-label="Email for giveaway"
             />
-            <Button type="submit" size="lg" className="font-bold bg-primary hover:bg-primary/90 text-primary-foreground shadow-[0_0_15px_rgba(160,32,240,0.8)] transition-all hover:shadow-[0_0_25px_rgba(160,32,240,1)]">
-              Enter the Giveaway
+            <Button type="submit" size="lg" className="font-bold uppercase bg-primary hover:bg-primary/90 text-primary-foreground shadow-[0_0_20px_theme(colors.primary)] transition-all hover:shadow-[0_0_30px_theme(colors.primary)] hover:scale-105">
+              Enter Giveaway
             </Button>
           </form>
         </div>
       </section>
 
       {/* Gift Cards Section */}
-      <section id="rewards" className="py-20 md:py-28 bg-background/80 backdrop-blur-sm">
+      <section id="rewards" className="py-20 md:py-28">
         <div className="container">
           <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-headline font-bold">Today's Premium Gift Cards</h2>
+            <h2 className="text-3xl md:text-4xl font-headline font-bold uppercase">Today's Premium Gift Cards</h2>
             <p className="text-lg text-muted-foreground mt-2">Here are the rewards you can win right now.</p>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -85,44 +77,44 @@ export default function Home() {
       </section>
       
       {/* How It Works Section */}
-      <section id="how-it-works" className="py-20 md:py-28">
+      <section id="how-it-works" className="py-20 md:py-28 bg-card/50">
         <div className="container">
           <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-headline font-bold">How It Works</h2>
+            <h2 className="text-3xl md:text-4xl font-headline font-bold uppercase">How It Works</h2>
             <p className="text-lg text-muted-foreground mt-2">Simple steps to get your reward.</p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-center max-w-5xl mx-auto">
-            <Card className="bg-card border-primary/20">
+            <Card className="bg-card/70 border-accent/20">
               <CardHeader>
-                <div className="mx-auto bg-primary/20 rounded-full p-3 w-fit mb-4">
-                  <Mail className="h-8 w-8 text-primary" />
+                <div className="mx-auto bg-accent/10 rounded-full p-3 w-fit mb-4">
+                  <Mail className="h-8 w-8 text-accent" />
                 </div>
-                <CardTitle className="font-headline">1. Sign Up</CardTitle>
+                <CardTitle className="font-headline uppercase">1. Sign Up</CardTitle>
               </CardHeader>
               <CardContent>
-                <p className="text-muted-foreground">Enter your email address to join the giveaway. It's free and takes less than a minute.</p>
+                <p className="text-muted-foreground">Enter your email to join the giveaway. It's free and takes less than a minute.</p>
               </CardContent>
             </Card>
-            <Card className="bg-card border-primary/20">
+            <Card className="bg-card/70 border-accent/20">
               <CardHeader>
-                <div className="mx-auto bg-primary/20 rounded-full p-3 w-fit mb-4">
-                  <Gift className="h-8 w-8 text-primary" />
+                <div className="mx-auto bg-accent/10 rounded-full p-3 w-fit mb-4">
+                  <Gift className="h-8 w-8 text-accent" />
                 </div>
-                <CardTitle className="font-headline">2. Stay Tuned</CardTitle>
+                <CardTitle className="font-headline uppercase">2. Stay Tuned</CardTitle>
               </CardHeader>
               <CardContent>
                 <p className="text-muted-foreground">Winners are announced when the countdown ends. We'll notify you via email if you've won.</p>
               </CardContent>
             </Card>
-            <Card className="bg-card border-primary/20">
+            <Card className="bg-card/70 border-accent/20">
               <CardHeader>
-                <div className="mx-auto bg-primary/20 rounded-full p-3 w-fit mb-4">
-                  <Trophy className="h-8 w-8 text-primary" />
+                <div className="mx-auto bg-accent/10 rounded-full p-3 w-fit mb-4">
+                  <Trophy className="h-8 w-8 text-accent" />
                 </div>
-                <CardTitle className="font-headline">3. Claim Your Prize</CardTitle>
+                <CardTitle className="font-headline uppercase">3. Claim Prize</CardTitle>
               </CardHeader>
               <CardContent>
-                <p className="text-muted-foreground">Follow the instructions in the winner's email to claim your premium gift card instantly.</p>
+                <p className="text-muted-foreground">Follow instructions in the winner's email to claim your premium gift card instantly.</p>
               </CardContent>
             </Card>
           </div>
@@ -130,23 +122,23 @@ export default function Home() {
       </section>
 
       {/* Previous Winners Section */}
-      <section id="winners" className="py-20 md:py-28 bg-background/80 backdrop-blur-sm">
+      <section id="winners" className="py-20 md:py-28">
         <div className="container">
           <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-headline font-bold">Our Previous Winners</h2>
+            <h2 className="text-3xl md:text-4xl font-headline font-bold uppercase">Our Previous Winners</h2>
             <p className="text-lg text-muted-foreground mt-2">Real people, real prizes. You could be next!</p>
           </div>
           <div className="max-w-3xl mx-auto space-y-4">
             {winners.map((winner, index) => (
-              <Card key={index} className="p-4 bg-card border-accent/20 flex items-center gap-4">
-                <Avatar className="h-12 w-12">
+              <Card key={index} className="p-4 bg-card/70 border-secondary/20 flex items-center gap-4">
+                <Avatar className="h-12 w-12 border-2 border-secondary">
                   <AvatarImage src={winner.avatar} alt={winner.name} data-ai-hint={winner.hint} />
                   <AvatarFallback>{winner.name.charAt(0)}</AvatarFallback>
                 </Avatar>
                 <div className="flex-1">
                   <p className="font-bold text-lg">{winner.name}</p>
                   <p className="text-sm text-muted-foreground flex items-center gap-2">
-                    <Star className="w-4 h-4 text-accent" /> Won: {winner.prize}
+                    <Star className="w-4 h-4 text-secondary" /> Won: {winner.prize}
                   </p>
                 </div>
               </Card>
@@ -156,10 +148,10 @@ export default function Home() {
       </section>
 
       {/* Upcoming Rewards Section */}
-      <section id="upcoming" className="py-20 md:py-28">
+      <section id="upcoming" className="py-20 md:py-28 bg-card/50">
          <div className="container">
           <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-headline font-bold">Upcoming Rewards</h2>
+            <h2 className="text-3xl md:text-4xl font-headline font-bold uppercase">Upcoming Rewards</h2>
             <p className="text-lg text-muted-foreground mt-2">Get excited for what's coming next!</p>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">

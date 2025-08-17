@@ -3,7 +3,7 @@ import { Twitter, Instagram, Facebook } from 'lucide-react';
 
 const Footer = () => {
   return (
-    <footer className="bg-card border-t border-border/50">
+    <footer className="bg-card/50 border-t border-border/50">
       <div className="container py-8 flex flex-col sm:flex-row justify-between items-center gap-4">
         <p className="text-sm text-muted-foreground">
           &copy; {new Date().getFullYear()} Reward Reveal. All rights reserved.

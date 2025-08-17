@@ -41,7 +41,7 @@ const CountdownTimer: React.FC<CountdownTimerProps> = ({ targetDate }) => {
 
     timerComponents.push(
       <div key={interval} className="flex flex-col items-center">
-        <span className="text-3xl md:text-5xl font-bold font-headline text-accent tracking-wider drop-shadow-[0_0_8px_rgba(125,249,255,0.7)]">
+        <span className="text-3xl md:text-5xl font-bold font-headline text-accent tracking-wider drop-shadow-[0_0_10px_theme(colors.accent)]">
           {String(timeLeft[interval as keyof typeof timeLeft]).padStart(2, '0')}
         </span>
         <span className="text-sm uppercase text-muted-foreground">{interval}</span>
@@ -50,7 +50,7 @@ const CountdownTimer: React.FC<CountdownTimerProps> = ({ targetDate }) => {
   });
 
   return (
-    <div className="flex justify-center gap-4 md:gap-8 my-8 p-4 bg-white/5 rounded-lg max-w-md mx-auto backdrop-blur-sm border border-white/10">
+    <div className="flex justify-center gap-4 md:gap-8 my-8 p-4 bg-black/20 rounded-lg max-w-md mx-auto backdrop-blur-sm border border-white/10">
       {timerComponents.length ? timerComponents : <span>Giveaway has ended!</span>}
     </div>
   );

@@ -43,11 +43,11 @@ export default function AnalyzerForm() {
   };
 
   return (
-    <Card className="border-primary/20 bg-card">
+    <Card className="border-accent/20 bg-card/70 backdrop-blur-sm">
       <form onSubmit={handleSubmit}>
         <CardHeader>
-          <CardTitle className="flex items-center gap-2 font-headline">
-            <Wand2 className="text-primary" />
+          <CardTitle className="flex items-center gap-2 font-headline uppercase">
+            <Wand2 className="text-accent" />
             Analyze Your Data
           </CardTitle>
           <CardDescription>
@@ -64,7 +64,7 @@ export default function AnalyzerForm() {
               onChange={(e) => setUserActivity(e.target.value)}
               rows={5}
               required
-              className="bg-background/50"
+              className="bg-background/50 border-accent/30 focus:border-accent"
             />
           </div>
           <div className="grid w-full gap-2">
@@ -76,15 +76,15 @@ export default function AnalyzerForm() {
               onChange={(e) => setMarketTrends(e.target.value)}
               rows={5}
               required
-              className="bg-background/50"
+              className="bg-background/50 border-accent/30 focus:border-accent"
             />
           </div>
-           <Button type="button" variant="link" onClick={handlePrefill}>
+           <Button type="button" variant="link" onClick={handlePrefill} className="text-accent">
               Prefill with sample data
            </Button>
         </CardContent>
         <CardFooter>
-          <Button type="submit" disabled={loading} className="font-bold bg-primary hover:bg-primary/90 text-primary-foreground shadow-[0_0_15px_rgba(160,32,240,0.8)] transition-all hover:shadow-[0_0_25px_rgba(160,32,240,1)]">
+          <Button type="submit" disabled={loading} className="font-bold uppercase bg-primary hover:bg-primary/90 text-primary-foreground shadow-[0_0_20px_theme(colors.primary)] transition-all hover:shadow-[0_0_30px_theme(colors.primary)] hover:scale-105">
             {loading ? 'Analyzing...' : 'Get Recommendations'}
             <Sparkles className="ml-2 h-4 w-4" />
           </Button>
@@ -114,10 +114,10 @@ export default function AnalyzerForm() {
       )}
 
       {result && (
-        <div className="p-6 border-t mt-4">
-          <h3 className="text-2xl font-headline font-bold mb-4 flex items-center gap-2"><Bot className="text-primary"/> AI Recommendations</h3>
+        <div className="p-6 border-t mt-4 border-accent/20">
+          <h3 className="text-2xl font-headline font-bold mb-4 flex items-center gap-2 uppercase"><Bot className="text-accent"/> AI Recommendations</h3>
           <div className="mb-6">
-            <h4 className="font-bold text-lg flex items-center gap-2"><Sparkles className="text-accent w-5 h-5"/> Recommended Gift Cards</h4>
+            <h4 className="font-bold text-lg flex items-center gap-2 uppercase"><Sparkles className="text-accent w-5 h-5"/> Recommended Gift Cards</h4>
             <ul className="list-disc list-inside mt-2 space-y-1">
               {result.recommendedGiftCards.map((card) => (
                 <li key={card}>{card}</li>
@@ -125,7 +125,7 @@ export default function AnalyzerForm() {
             </ul>
           </div>
           <div>
-            <h4 className="font-bold text-lg flex items-center gap-2"><Lightbulb className="text-accent w-5 h-5"/> Rationale</h4>
+            <h4 className="font-bold text-lg flex items-center gap-2 uppercase"><Lightbulb className="text-accent w-5 h-5"/> Rationale</h4>
             <p className="text-muted-foreground mt-2 whitespace-pre-wrap">{result.rationale}</p>
           </div>
         </div>
