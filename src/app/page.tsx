@@ -35,20 +35,19 @@ export default function Home() {
   return (
     <main className="flex-1 bg-gradient-to-b from-[#0d122e] via-background to-background">
       {/* Hero Section */}
-      <section className="relative overflow-hidden py-20 md:py-32">
+      <section className="relative overflow-hidden h-[80vh]">
         <div className="absolute inset-0 bg-gradient-to-br from-secondary/20 via-transparent to-accent/20 animate-pulse"></div>
-        <div className="container relative z-10 grid md:grid-cols-2 items-end gap-12">
-          <div className="hidden md:block">
+        <div className="h-full container relative z-10 grid md:grid-cols-2 items-end gap-12">
+          <div className="h-full relative hidden md:block">
              <Image 
                 src="https://aus.feastables.com/cdn/shop/files/jimmy-point-right.png?v=1722625294&width=1920" 
                 alt="Man pointing towards giveaway entry" 
-                width={800} 
-                height={800} 
-                className="object-contain"
+                fill
+                className="object-contain object-bottom"
                 data-ai-hint="man pointing"
               />
           </div>
-          <div className="text-center md:text-left">
+          <div className="pb-20 md:pb-32 text-center md:text-left">
             <h1 className="text-4xl md:text-6xl font-headline font-bold uppercase tracking-tight text-transparent bg-clip-text bg-gradient-to-b from-white to-gray-300 mb-6 drop-shadow-[0_0_15px_rgba(89,220,254,0.5)]">
               Unlock Your Chance to Win Premium Rewards!
             </h1>
