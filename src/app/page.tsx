@@ -37,7 +37,7 @@ export default function Home() {
       {/* Hero Section */}
       <section className="relative overflow-hidden py-20 md:py-32">
         <div className="absolute inset-0 bg-gradient-to-br from-secondary/20 via-transparent to-accent/20 animate-pulse"></div>
-        <div className="container relative z-10 grid md:grid-cols-2 items-center gap-12">
+        <div className="container relative z-10 grid md:grid-cols-2 items-end gap-12">
           <div className="hidden md:block">
              <Image 
                 src="https://aus.feastables.com/cdn/shop/files/jimmy-point-right.png?v=1722625294&width=1920" 
