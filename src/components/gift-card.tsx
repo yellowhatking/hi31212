@@ -3,7 +3,7 @@ import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/componen
 import { Badge } from './ui/badge';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { Button } from './ui/button';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 
 interface GiftCardProps {
   name: string;
@@ -16,20 +16,31 @@ interface GiftCardProps {
 const GiftCard = ({ name, value, image, hint, isUpcoming = false }: GiftCardProps) => {
   const [isCodeGenerated, setIsCodeGenerated] = useState(false);
   const [generatedCode, setGeneratedCode] = useState('');
+  const [revealedCode, setRevealedCode] = useState('');
 
   const handleGenerateCode = () => {
-    // Generate a random 4-digit number for the blurred part
     const randomPart = Math.floor(1000 + Math.random() * 9000);
-    const code = `RZEW-NSNT-NZIJ-${randomPart}`; // We generate the full code but will display it masked
+    const code = `RZEW-NSNT-NZIJ-${randomPart}`;
     setGeneratedCode(code);
     setIsCodeGenerated(true);
+    setRevealedCode(`RZEW-NSNT-NZIJ-****`);
   };
   
+  useEffect(() => {
+    if (isCodeGenerated) {
+      const timer = setTimeout(() => {
+        setRevealedCode(generatedCode);
+      }, 500); // Delay before revealing the full code
+      return () => clearTimeout(timer);
+    }
+  }, [isCodeGenerated, generatedCode]);
+
   const handleModalOpenChange = (open: boolean) => {
     if (!open) {
       // Reset state when modal is closed
       setIsCodeGenerated(false);
       setGeneratedCode('');
+      setRevealedCode('');
     }
   };
 
@@ -76,14 +87,24 @@ const GiftCard = ({ name, value, image, hint, isUpcoming = false }: GiftCardProp
           {cardContent}
         </div>
       </DialogTrigger>
-      <DialogContent className="sm:max-w-[425px] bg-card border-accent/20">
+      <DialogContent className="sm:max-w-[425px] bg-card/70 border-accent/20">
         <DialogHeader>
+            <div className="w-full aspect-[16/9] rounded-md overflow-hidden mb-4 border border-white/10">
+                <Image
+                src={image}
+                alt={`${name} Gift Card`}
+                width={600}
+                height={400}
+                className="w-full h-full object-cover"
+                data-ai-hint={hint}
+                />
+            </div>
           <DialogTitle className="font-headline text-3xl uppercase text-accent">{name} Giveaway</DialogTitle>
           <DialogDescription>
             You're one step away from claiming your {value} {name} gift card.
           </DialogDescription>
         </DialogHeader>
-        <div className="py-8 flex items-center justify-center">
+        <div className="py-8 flex items-center justify-center min-h-[120px]">
           {!isCodeGenerated ? (
             <Button size="lg" onClick={handleGenerateCode} className="font-bold uppercase bg-primary hover:bg-primary/90 text-primary-foreground shadow-[0_0_20px_theme(colors.primary)] transition-all hover:shadow-[0_0_30px_theme(colors.primary)] hover:scale-105 px-12 py-8 text-xl">
               Generate Code
@@ -91,8 +112,10 @@ const GiftCard = ({ name, value, image, hint, isUpcoming = false }: GiftCardProp
           ) : (
             <div className="text-center">
               <p className="text-muted-foreground mb-2">Your unique code:</p>
-              <p className="text-3xl font-bold text-accent tracking-widest" style={{ textShadow: '0 0 15px hsl(var(--accent))' }}>
-                {generatedCode.substring(0, 15)}****
+              <p className="text-3xl font-bold text-accent tracking-widest transition-all duration-500" style={{ textShadow: '0 0 15px hsl(var(--accent))' }}>
+                {revealedCode.split('').map((char, index) => (
+                    <span key={index} className="inline-block transition-opacity duration-300" style={{ transitionDelay: `${index * 50}ms`, opacity: revealedCode === generatedCode ? 1 : (index < 15 ? 1 : 0)}}>{char}</span>
+                ))}
               </p>
             </div>
           )}
