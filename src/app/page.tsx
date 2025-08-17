@@ -1,11 +1,10 @@
 import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import CountdownTimer from '@/components/countdown-timer';
 import GiftCard from '@/components/gift-card';
 import { Mail, Gift, Trophy, Star } from 'lucide-react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import Image from 'next/image';
+import Link from 'next/link';
 
 const giftCards = [
   { name: 'Amazon', value: '$500', image: 'https://placehold.co/600x400.png', hint: 'amazon card' },
@@ -54,17 +53,13 @@ export default function Home() {
             <p className="max-w-xl mx-auto md:mx-0 text-lg md:text-xl text-muted-foreground mb-8">
               Enter our exclusive giveaway for a chance to win amazing gift cards from your favorite brands. Don't miss out!
             </p>
-            <form className="mt-8 max-w-md mx-auto md:mx-0 flex gap-2">
-              <Input
-                type="email"
-                placeholder="Enter your email address"
-                className="flex-1 text-base bg-white/5 border-accent/30 focus:ring-accent focus:border-accent"
-                aria-label="Email for giveaway"
-              />
-              <Button type="submit" size="lg" className="font-bold uppercase bg-primary hover:bg-primary/90 text-primary-foreground shadow-[0_0_20px_theme(colors.primary)] transition-all hover:shadow-[0_0_30px_theme(colors.primary)] hover:scale-105">
-                Enter Giveaway
-              </Button>
-            </form>
+            <div className="mt-8 max-w-md mx-auto md:mx-0">
+              <Link href="#rewards">
+                <Button size="lg" className="w-full md:w-auto font-bold uppercase bg-primary hover:bg-primary/90 text-primary-foreground shadow-[0_0_20px_theme(colors.primary)] transition-all hover:shadow-[0_0_30px_theme(colors.primary)] hover:scale-105 px-12 py-8 text-xl">
+                  Enter Giveaway
+                </Button>
+              </Link>
+            </div>
           </div>
         </div>
       </section>
