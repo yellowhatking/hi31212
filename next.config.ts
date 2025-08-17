@@ -16,6 +16,12 @@ const nextConfig: NextConfig = {
         port: '',
         pathname: '/**',
       },
+      {
+        protocol: 'https',
+        hostname: 'aus.feastables.com',
+        port: '',
+        pathname: '/**',
+      }
     ],
   },
 };

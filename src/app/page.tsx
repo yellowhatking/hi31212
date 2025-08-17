@@ -5,6 +5,7 @@ import CountdownTimer from '@/components/countdown-timer';
 import GiftCard from '@/components/gift-card';
 import { Mail, Gift, Trophy, Star } from 'lucide-react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import Image from 'next/image';
 
 const giftCards = [
   { name: 'Amazon', value: '$500', image: 'https://placehold.co/600x400.png', hint: 'amazon card' },
@@ -34,30 +35,38 @@ export default function Home() {
   return (
     <main className="flex-1 bg-gradient-to-b from-[#0d122e] via-background to-background">
       {/* Hero Section */}
-      <section className="relative overflow-hidden py-20 md:py-32 text-center">
-         <div className="absolute inset-0 bg-gradient-to-br from-secondary/20 via-transparent to-accent/20 animate-pulse"></div>
-
-        <div className="container relative z-10">
-          <h1 className="text-4xl md:text-6xl font-headline font-bold uppercase tracking-tight text-transparent bg-clip-text bg-gradient-to-b from-white to-gray-300 mb-6 drop-shadow-[0_0_15px_rgba(89,220,254,0.5)]">
-            Unlock Your Chance to Win Premium Rewards!
-          </h1>
-          <p className="max-w-3xl mx-auto text-lg md:text-xl text-muted-foreground mb-8">
-            Enter our exclusive giveaway for a chance to win amazing gift cards from your favorite brands. Don't miss out!
-          </p>
-
-          <CountdownTimer targetDate={giveawayEndDate.toISOString()} />
-
-          <form className="mt-8 max-w-md mx-auto flex gap-2">
-            <Input
-              type="email"
-              placeholder="Enter your email address"
-              className="flex-1 text-base bg-white/5 border-accent/30 focus:ring-accent focus:border-accent"
-              aria-label="Email for giveaway"
-            />
-            <Button type="submit" size="lg" className="font-bold uppercase bg-primary hover:bg-primary/90 text-primary-foreground shadow-[0_0_20px_theme(colors.primary)] transition-all hover:shadow-[0_0_30px_theme(colors.primary)] hover:scale-105">
-              Enter Giveaway
-            </Button>
-          </form>
+      <section className="relative overflow-hidden py-20 md:py-32">
+        <div className="absolute inset-0 bg-gradient-to-br from-secondary/20 via-transparent to-accent/20 animate-pulse"></div>
+        <div className="container relative z-10 grid md:grid-cols-2 items-center gap-12">
+          <div className="hidden md:block">
+             <Image 
+                src="https://aus.feastables.com/cdn/shop/files/jimmy-point-right.png?v=1722625294&width=1920" 
+                alt="Man pointing towards giveaway entry" 
+                width={800} 
+                height={800} 
+                className="object-contain"
+                data-ai-hint="man pointing"
+              />
+          </div>
+          <div className="text-center md:text-left">
+            <h1 className="text-4xl md:text-6xl font-headline font-bold uppercase tracking-tight text-transparent bg-clip-text bg-gradient-to-b from-white to-gray-300 mb-6 drop-shadow-[0_0_15px_rgba(89,220,254,0.5)]">
+              Unlock Your Chance to Win Premium Rewards!
+            </h1>
+            <p className="max-w-xl mx-auto md:mx-0 text-lg md:text-xl text-muted-foreground mb-8">
+              Enter our exclusive giveaway for a chance to win amazing gift cards from your favorite brands. Don't miss out!
+            </p>
+            <form className="mt-8 max-w-md mx-auto md:mx-0 flex gap-2">
+              <Input
+                type="email"
+                placeholder="Enter your email address"
+                className="flex-1 text-base bg-white/5 border-accent/30 focus:ring-accent focus:border-accent"
+                aria-label="Email for giveaway"
+              />
+              <Button type="submit" size="lg" className="font-bold uppercase bg-primary hover:bg-primary/90 text-primary-foreground shadow-[0_0_20px_theme(colors.primary)] transition-all hover:shadow-[0_0_30px_theme(colors.primary)] hover:scale-105">
+                Enter Giveaway
+              </Button>
+            </form>
+          </div>
         </div>
       </section>
 
