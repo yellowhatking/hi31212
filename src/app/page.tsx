@@ -35,7 +35,7 @@ export default function Home() {
   return (
     <main className="flex-1 bg-gradient-to-b from-[#0d122e] via-background to-background">
       {/* Hero Section */}
-      <section className="relative overflow-hidden h-screen">
+      <section className="relative overflow-hidden h-[calc(100vh-4rem)]">
         <div className="absolute inset-0 bg-gradient-to-br from-secondary/20 via-transparent to-accent/20 animate-pulse"></div>
         <div className="h-full container relative z-10 grid md:grid-cols-2 items-end gap-12">
           <div className="h-full relative hidden md:block">
