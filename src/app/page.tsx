@@ -56,7 +56,7 @@ export default function Home() {
               Enter our exclusive giveaway for a chance to win amazing gift cards from your favorite brands. Don't miss out!
             </p>
             <div className="mt-8 max-w-md mx-auto md:mx-0">
-              <Link href="#rewards">
+              <Link href="/#rewards">
                 <Button size="lg" className="w-full md:w-auto font-bold uppercase bg-primary hover:bg-primary/90 text-primary-foreground shadow-[0_0_20px_theme(colors.primary)] transition-all hover:shadow-[0_0_30px_theme(colors.primary)] hover:scale-105 px-12 py-8 text-xl">
                   Enter Giveaway
                 </Button>
