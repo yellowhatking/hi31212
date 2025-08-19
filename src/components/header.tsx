@@ -16,28 +16,22 @@ const Header = () => {
         </Link>
         <nav className="flex items-center gap-4 text-sm lg:gap-6">
           <Link
+            href="/"
+            className="transition-colors hover:text-foreground text-foreground/60 uppercase font-medium"
+          >
+            Home
+          </Link>
+          <Link
+            href="/faq"
+            className="transition-colors hover:text-foreground text-foreground/60 uppercase font-medium"
+          >
+            FAQ
+          </Link>
+          <Link
             href="/#rewards"
             className="transition-colors hover:text-foreground text-foreground/60 uppercase font-medium"
           >
-            Rewards
-          </Link>
-          <Link
-            href="/#how-it-works"
-            className="transition-colors hover:text-foreground text-foreground/60 uppercase font-medium"
-          >
-            How It Works
-          </Link>
-          <Link
-            href="/#winners"
-            className="transition-colors hover:text-foreground text-foreground/60 uppercase font-medium"
-          >
-            Winners
-          </Link>
-          <Link
-            href="/reward-analyzer"
-            className="transition-colors hover:text-foreground text-foreground/60 uppercase font-medium"
-          >
-            Analyzer
+            Giveaway
           </Link>
         </nav>
       </div>
