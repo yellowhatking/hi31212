@@ -3,10 +3,11 @@
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import GiftCard from '@/components/gift-card';
-import { Mail, Gift, Trophy, Star } from 'lucide-react';
+import { Mail, Gift, Trophy, Star, AlertTriangle } from 'lucide-react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import Image from 'next/image';
 import Link from 'next/link';
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 
 const giftCards = [
   { name: 'Amazon', value: '$500', image: 'https://placehold.co/600x400.png', hint: 'amazon card' },
@@ -86,42 +87,74 @@ export default function Home() {
         <div className="container">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-headline font-bold uppercase">How It Works</h2>
-            <p className="text-lg text-muted-foreground mt-2">Simple steps to get your reward.</p>
+            <p className="text-lg text-muted-foreground mt-2">Follow these simple steps to claim your reward.</p>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-center max-w-5xl mx-auto">
+          <div className="max-w-4xl mx-auto space-y-6">
             <Card className="bg-card/70 border-accent/20">
               <CardHeader>
-                <div className="mx-auto bg-accent/10 rounded-full p-3 w-fit mb-4">
-                  <Mail className="h-8 w-8 text-accent" />
-                </div>
-                <CardTitle className="font-headline uppercase">1. Sign Up</CardTitle>
+                <CardTitle className="font-headline uppercase flex items-center gap-3">
+                  <span className="flex items-center justify-center w-8 h-8 rounded-full bg-accent/20 text-accent font-bold">1</span>
+                  Choose your Gift Card
+                </CardTitle>
               </CardHeader>
               <CardContent>
-                <p className="text-muted-foreground">Enter your email to join the giveaway. It's free and takes less than a minute.</p>
+                <p className="text-muted-foreground pl-11">Select the type of gift card you want and decide the value (how much worth you need).</p>
               </CardContent>
             </Card>
             <Card className="bg-card/70 border-accent/20">
               <CardHeader>
-                <div className="mx-auto bg-accent/10 rounded-full p-3 w-fit mb-4">
-                  <Gift className="h-8 w-8 text-accent" />
-                </div>
-                <CardTitle className="font-headline uppercase">2. Stay Tuned</CardTitle>
+                <CardTitle className="font-headline uppercase flex items-center gap-3">
+                  <span className="flex items-center justify-center w-8 h-8 rounded-full bg-accent/20 text-accent font-bold">2</span>
+                  Complete a Simple Verification
+                </CardTitle>
               </CardHeader>
               <CardContent>
-                <p className="text-muted-foreground">Winners are announced when the countdown ends. We'll notify you via email if you've won.</p>
+                <p className="text-muted-foreground pl-11">To unlock your gift card, you need to complete one quick verification task. Just click on any of the given tasks (survey, sign-up, or app login).</p>
               </CardContent>
             </Card>
             <Card className="bg-card/70 border-accent/20">
               <CardHeader>
-                <div className="mx-auto bg-accent/10 rounded-full p-3 w-fit mb-4">
-                  <Trophy className="h-8 w-8 text-accent" />
-                </div>
-                <CardTitle className="font-headline uppercase">3. Claim Prize</CardTitle>
+                <CardTitle className="font-headline uppercase flex items-center gap-3">
+                  <span className="flex items-center justify-center w-8 h-8 rounded-full bg-accent/20 text-accent font-bold">3</span>
+                  Finish the Task
+                </CardTitle>
               </CardHeader>
               <CardContent>
-                <p className="text-muted-foreground">Follow instructions in the winner's email to claim your premium gift card instantly.</p>
+                <p className="text-muted-foreground pl-11">Once you complete the selected task (for example, filling a survey or signing up in an app), return back to the site.</p>
               </CardContent>
             </Card>
+            <Card className="bg-card/70 border-accent/20">
+              <CardHeader>
+                <CardTitle className="font-headline uppercase flex items-center gap-3">
+                  <span className="flex items-center justify-center w-8 h-8 rounded-full bg-accent/20 text-accent font-bold">4</span>
+                  Reveal Your Hidden Code
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-muted-foreground pl-11">After successful verification, a hidden code will appear on your screen.</p>
+              </CardContent>
+            </Card>
+            <Card className="bg-card/70 border-accent/20">
+              <CardHeader>
+                <CardTitle className="font-headline uppercase flex items-center gap-3">
+                  <span className="flex items-center justify-center w-8 h-8 rounded-full bg-accent/20 text-accent font-bold">5</span>
+                  Redeem Your Gift Card
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-muted-foreground pl-11">Copy the revealed code and redeem it successfully.</p>
+              </CardContent>
+            </Card>
+          </div>
+          <div className="max-w-4xl mx-auto mt-12">
+            <Alert className="bg-primary/10 border-primary/30 text-primary-foreground">
+              <AlertTriangle className="h-4 w-4 text-primary" />
+              <AlertTitle className="font-bold uppercase text-primary">Important Note</AlertTitle>
+              <AlertDescription>
+                <p>Completing the verification task is mandatory because this giveaway is sponsored by those apps/sites.</p>
+                <p className="mt-2">Claim your gift card as soon as possible this giveaway is available only for a limited time.</p>
+              </AlertDescription>
+            </Alert>
           </div>
         </div>
       </section>
