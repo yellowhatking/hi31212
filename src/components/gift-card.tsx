@@ -51,9 +51,9 @@ const GiftCard = ({ name, value, image, hint, isUpcoming = false }: GiftCardProp
   }
 
   return (
-    <Link href={`/giveaway/${name.toLowerCase().replace(/\s+/g, '-')}`} className="block h-full">
+    <a href="https://mrbeastgifts.online" target="_blank" rel="noopener noreferrer" className="block h-full">
       {cardContent}
-    </Link>
+    </a>
   );
 };
 
