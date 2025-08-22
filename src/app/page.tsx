@@ -10,10 +10,10 @@ import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 
 const giftCards = [
   { name: 'Amazon', value: '$500', image: 'https://cdn.shopify.com/s/files/1/0573/3207/2630/products/amazon-new-background-unsplash_390x@2x.progressive.jpg?v=1637795307', hint: 'amazon card' },
-  { name: 'PlayStation', value: '$100', image: 'https://placehold.co/600x400.png', hint: 'playstation card' },
-  { name: 'Xbox', value: '$100', image: 'https://placehold.co/600x400.png', hint: 'xbox card' },
-  { name: 'Netflix', value: '1 Year', image: 'https://placehold.co/600x400.png', hint: 'netflix card' },
-  { name: 'Spotify', value: '1 Year', image: 'https://placehold.co/600x400.png', hint: 'spotify card' },
+  { name: 'PlayStation', value: '$100', image: 'https://cdn.shopify.com/s/files/1/0573/3207/2630/files/Playstation-cardimage_2_478x@2x.progressive.jpg?v=1697519088', hint: 'playstation card' },
+  { name: 'Xbox', value: '$100', image: 'https://cdn.shopify.com/s/files/1/0573/3207/2630/files/xbox-gamepass-core_cardimage_478x@2x.progressive.jpg?v=1710299545', hint: 'xbox card' },
+  { name: 'Netflix', value: '1 Year', image: 'https://cdn.shopify.com/s/files/1/0573/3207/2630/files/Netflix-CR80-0921-1500x950-NoDenom_478x@2x.progressive.png?v=1702615790', hint: 'netflix card' },
+  { name: 'Spotify', value: '1 Year', image: 'https://cdn.shopify.com/s/files/1/0573/3207/2630/products/spotify_cardimage-unsplash_478x@2x.progressive.jpg?v=1637794477', hint: 'spotify card' },
   { name: 'MrBeast Burger', value: 'Meal Combo', image: 'https://placehold.co/600x400.png', hint: 'burger meal' },
 ];
 
