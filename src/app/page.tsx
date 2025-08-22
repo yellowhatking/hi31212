@@ -23,12 +23,6 @@ const winners = [
   { name: 'David Smith', prize: '$100 PlayStation Card', avatar: 'https://placehold.co/100x100.png', hint: 'person happy' },
 ];
 
-const upcomingRewards = [
-    { name: 'Apple Store', value: '$1000', image: 'https://placehold.co/600x400.png', hint: 'apple store' },
-    { name: 'Steam', value: '$250', image: 'https://placehold.co/600x400.png', hint: 'gaming pc' },
-    { name: 'Uber Eats', value: '$200', image: 'https://placehold.co/600x400.png', hint: 'food delivery' },
-]
-
 export default function Home() {
   const giveawayEndDate = new Date();
   giveawayEndDate.setDate(giveawayEndDate.getDate() + 7);
@@ -179,21 +173,6 @@ export default function Home() {
                   </p>
                 </div>
               </Card>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Upcoming Rewards Section */}
-      <section id="upcoming" className="py-20 md:py-28 bg-card/50">
-         <div className="container">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-headline font-bold uppercase">Upcoming Rewards</h2>
-            <p className="text-lg text-muted-foreground mt-2">Get excited for what's coming next!</p>
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-            {upcomingRewards.map((card) => (
-              <GiftCard key={card.name} {...card} isUpcoming />
             ))}
           </div>
         </div>
