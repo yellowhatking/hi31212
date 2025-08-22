@@ -33,6 +33,12 @@ const nextConfig: NextConfig = {
         hostname: 'cdn.shopify.com',
         port: '',
         pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'mms.businesswire.com',
+        port: '',
+        pathname: '/**',
       }
     ],
   },
