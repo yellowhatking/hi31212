@@ -27,6 +27,12 @@ const nextConfig: NextConfig = {
         hostname: 'framerusercontent.com',
         port: '',
         pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'cdn.shopify.com',
+        port: '',
+        pathname: '/**',
       }
     ],
   },

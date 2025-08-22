@@ -9,7 +9,7 @@ import Image from 'next/image';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 
 const giftCards = [
-  { name: 'Amazon', value: '$500', image: 'https://placehold.co/600x400.png', hint: 'amazon card' },
+  { name: 'Amazon', value: '$500', image: 'https://cdn.shopify.com/s/files/1/0573/3207/2630/products/amazon-new-background-unsplash_390x@2x.progressive.jpg?v=1637795307', hint: 'amazon card' },
   { name: 'PlayStation', value: '$100', image: 'https://placehold.co/600x400.png', hint: 'playstation card' },
   { name: 'Xbox', value: '$100', image: 'https://placehold.co/600x400.png', hint: 'xbox card' },
   { name: 'Netflix', value: '1 Year', image: 'https://placehold.co/600x400.png', hint: 'netflix card' },
