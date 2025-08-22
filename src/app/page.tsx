@@ -14,7 +14,7 @@ const giftCards = [
   { name: 'Xbox', value: '$100', image: 'https://placehold.co/600x400.png', hint: 'xbox card' },
   { name: 'Netflix', value: '1 Year', image: 'https://placehold.co/600x400.png', hint: 'netflix card' },
   { name: 'Spotify', value: '1 Year', image: 'https://placehold.co/600x400.png', hint: 'spotify card' },
-  { name: 'Starbucks', value: '$50', image: 'https://placehold.co/600x400.png', hint: 'starbucks card' },
+  { name: 'MrBeast Burger', value: 'Meal Combo', image: 'https://placehold.co/600x400.png', hint: 'burger meal' },
 ];
 
 const winners = [
@@ -49,7 +49,7 @@ export default function Home() {
               />
           </div>
           <div className="pb-12 md:pb-32 text-center md:text-left">
-            <h1 className="text-4xl md:text-6xl font-headline font-bold uppercase tracking-tight text-transparent bg-clip-text bg-gradient-to-b from-white to-gray-300 mb-6 drop-shadow-[0_0_15px_rgba(89,220,254,0.5)] mt-4 md:mt-16">
+            <h1 className="text-4xl md:text-6xl font-headline font-bold uppercase tracking-tight text-transparent bg-clip-text bg-gradient-to-b from-white to-gray-300 mb-6 drop-shadow-[0_0_15px_rgba(89,220,254,0.5)] mt-4 md:mt-0">
               Unlock Your Chance to Win Premium Rewards!
             </h1>
             <p className="max-w-xl mx-auto md:mx-0 text-base md:text-xl text-muted-foreground mb-8">
