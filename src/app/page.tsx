@@ -10,7 +10,7 @@ import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 
 const giftCards = [
   { name: 'Amazon', value: '$500', image: 'https://cdn.shopify.com/s/files/1/0573/3207/2630/products/amazon-new-background-unsplash_390x@2x.progressive.jpg?v=1637795307', hint: 'amazon card' },
-  { name: 'PlayStation', value: '$100', image: 'https://cdn.shopify.com/s/files/1/0573/3207/2630/files/Playstation-cardimage_2_478x@2x.progressive.jpg?v=1697519088', hint: 'playstation card' },
+  { name: 'PlayStation', value: '$100', image: 'https://s3.eu-central-1.amazonaws.com/strapi.dundle.com/playstation_gift_card_guide_header_en_d4f593ba8b.png?format=auto&width=1366&fit=cover&quality=85', hint: 'playstation card' },
   { name: 'Xbox', value: '$100', image: 'https://cdn.shopify.com/s/files/1/0573/3207/2630/files/xbox-gamepass-core_cardimage_478x@2x.progressive.jpg?v=1710299545', hint: 'xbox card' },
   { name: 'Roblox', value: '$100', image: 'https://cdn.shopify.com/s/files/1/0573/3207/2630/files/robloxcardimage_478x@2x.progressive.svg?v=1698721277', hint: 'roblox card' },
   { name: 'Google Play', value: '$100', image: 'https://cdn.shopify.com/s/files/1/0573/3207/2630/products/googleplay-cardimage_1_478x@2x.progressive.jpg?v=1679626879', hint: 'google play card' },
@@ -43,7 +43,7 @@ export default function Home() {
               />
           </div>
           <div className="pb-12 md:pb-32 text-center md:text-left">
-            <h1 className="text-4xl md:text-6xl font-headline font-bold uppercase tracking-tight text-transparent bg-clip-text bg-gradient-to-b from-white to-gray-300 mb-6 drop-shadow-[0_0_15px_rgba(89,220,254,0.5)] md:mt-0">
+            <h1 className="text-4xl md:text-6xl font-headline font-bold uppercase tracking-tight text-transparent bg-clip-text bg-gradient-to-b from-white to-gray-300 mb-6 drop-shadow-[0_0_15px_rgba(89,220,254,0.5)]">
               Unlock Your Chance to Win Premium Rewards!
             </h1>
             <p className="max-w-xl mx-auto md:mx-0 text-base md:text-xl text-muted-foreground mb-8">

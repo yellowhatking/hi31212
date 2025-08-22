@@ -45,6 +45,12 @@ const nextConfig: NextConfig = {
         hostname: 'img.cdn4dd.com',
         port: '',
         pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 's3.eu-central-1.amazonaws.com',
+        port: '',
+        pathname: '/**',
       }
     ],
   },
