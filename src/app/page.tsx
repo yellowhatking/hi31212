@@ -14,7 +14,7 @@ const giftCards = [
   { name: 'Xbox', value: '$100', image: 'https://cdn.shopify.com/s/files/1/0573/3207/2630/files/xbox-gamepass-core_cardimage_478x@2x.progressive.jpg?v=1710299545', hint: 'xbox card' },
   { name: 'Netflix', value: '1 Year', image: 'https://cdn.shopify.com/s/files/1/0573/3207/2630/files/Netflix-CR80-0921-1500x950-NoDenom_478x@2x.progressive.png?v=1702615790', hint: 'netflix card' },
   { name: 'Spotify', value: '1 Year', image: 'https://cdn.shopify.com/s/files/1/0573/3207/2630/products/spotify_cardimage-unsplash_478x@2x.progressive.jpg?v=1637794477', hint: 'spotify card' },
-  { name: 'MrBeast Burger', value: 'Meal Combo', image: 'https://mms.businesswire.com/media/20221215005845/en/1666620/4/mrbeast.jpg?download=1', hint: 'burger meal' },
+  { name: 'MrBeast Burger', value: 'Meal Combo', image: 'https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/restaurant/cover/af3241e7-53f6-47eb-a1d6-28888c1035ff.jpg', hint: 'burger meal' },
 ];
 
 const winners = [

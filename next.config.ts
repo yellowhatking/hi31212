@@ -39,6 +39,12 @@ const nextConfig: NextConfig = {
         hostname: 'mms.businesswire.com',
         port: '',
         pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'img.cdn4dd.com',
+        port: '',
+        pathname: '/**',
       }
     ],
   },
