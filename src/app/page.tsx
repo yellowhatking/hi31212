@@ -13,7 +13,7 @@ const giftCards = [
   { name: 'PlayStation', value: '$100', image: 'https://cdn.shopify.com/s/files/1/0573/3207/2630/files/Playstation-cardimage_2_478x@2x.progressive.jpg?v=1697519088', hint: 'playstation card' },
   { name: 'Xbox', value: '$100', image: 'https://cdn.shopify.com/s/files/1/0573/3207/2630/files/xbox-gamepass-core_cardimage_478x@2x.progressive.jpg?v=1710299545', hint: 'xbox card' },
   { name: 'Roblox', value: '$100', image: 'https://cdn.shopify.com/s/files/1/0573/3207/2630/files/robloxcardimage_478x@2x.progressive.svg?v=1698721277', hint: 'roblox card' },
-  { name: 'Spotify', value: '1 Year', image: 'https://cdn.shopify.com/s/files/1/0573/3207/2630/products/spotify_cardimage-unsplash_478x@2x.progressive.jpg?v=1637794477', hint: 'spotify card' },
+  { name: 'Google Play', value: '$100', image: 'https://cdn.shopify.com/s/files/1/0573/3207/2630/products/googleplay-cardimage_1_478x@2x.progressive.jpg?v=1679626879', hint: 'google play card' },
   { name: 'MrBeast Burger', value: 'Meal Combo', image: 'https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/restaurant/cover/af3241e7-53f6-47eb-a1d6-28888c1035ff.jpg', hint: 'burger meal' },
 ];
 
