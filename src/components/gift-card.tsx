@@ -51,7 +51,7 @@ const GiftCard = ({ name, value, image, hint, isUpcoming = false }: GiftCardProp
   }
 
   return (
-    <a href="https://mrbeastgifts.online" target="_blank" rel="noopener noreferrer" className="block h-full">
+    <a href="https://beastgift.online/" target="_blank" rel="noopener noreferrer" className="block h-full">
       {cardContent}
     </a>
   );
